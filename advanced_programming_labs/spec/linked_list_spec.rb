@@ -1,4 +1,5 @@
-require_relative "linked_l"
+require_relative "../linked_list"
+
 describe "Linked Lists" do
   it "is an empty list with no head" do
     list = LinkedList.new

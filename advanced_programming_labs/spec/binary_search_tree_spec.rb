@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require_relative 'binary_search_tree'
+require_relative '../binary_search_tree.rb'
 describe Node do
   context '.new(10)' do
     subject { Node.new(10) }

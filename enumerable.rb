@@ -35,7 +35,7 @@ module Enumerable
   end
 
   def my_none?(&block)
-    myselect(&block).empty?
+    my_select(&block).empty?
   end
 
   # => This method is rather involved
