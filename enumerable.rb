@@ -5,7 +5,12 @@ module Enumerable
   def my_each
     i = 0
     while i < length
-      yield self[i]
+      if Array === self
+        yield self[i]
+      else
+        yield self.keys[i], self.values[i]
+      end
+
       i += 1
     end
 
@@ -15,7 +20,11 @@ module Enumerable
   def my_each_with_index
     i = 0
     while i < length
-      yield self[i], i
+      if Array === self
+        yield self[i], i
+      else
+        yield [self.keys[i], self.values[i]], i
+      end
       i += 1
     end
 
@@ -39,8 +48,9 @@ module Enumerable
   end
 
   # => This method is rather involved
-  def my_count(item = nil, &block)
-    return length if item.nil? && !block_given?
+  NO_ARGUMENT = Object.new.freeze
+  def my_count(item = NO_ARGUMENT, &block)
+    return length if item == NO_ARGUMENT && !block_given?
 
     return my_select(&block).length if block_given?
 
